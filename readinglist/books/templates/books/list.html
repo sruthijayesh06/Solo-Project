@@ -1,0 +1,23 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+    {% for book in books %}
+        <div class="book">
+            <h3>{{ book.title }}</h3>
+            <p>by {{ book.author }}</p>
+            <span class="status status-{{ book.status|lower }}">{{ book.get_status_display }}</span>
+            {% if book.rating %}
+                <span class="rating">★ {{ book.rating }}/5</span>
+            {% endif %}
+            {% if book.notes %}
+                <p>{{ book.notes }}</p>
+            {% endif %}
+            <p>
+                <a href="{% url 'edit_book' book.pk %}" class="btn">Edit</a>
+                <a href="{% url 'delete_book' book.pk %}" class="btn" style="background: #e74c3c;">Delete</a>
+            </p>
+        </div>
+    {% empty %}
+        <p>No books in your list yet. <a href="{% url 'add_book' %}">Add one now!</a></p>
+    {% endfor %}
+{% endblock %}

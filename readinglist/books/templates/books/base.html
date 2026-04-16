@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,  initial-scale=1.0">
+    <title>Reading List</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif, Helvetica, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #000000;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 10px;
+        }
+        h1 {
+            color: rgb(124, 11, 113);
+        }
+        .btn {
+            display: inline-block;
+            background: #4fadec;
+            color: rgb(255, 255, 255);
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background: #78cce4;
+        }
+        .book {
+            background: rgb(188, 229, 239);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border-left: 4px solid rgb(197, 0, 0);
+        }
+        .book h3 {
+            margin-top: 0;
+        }
+        .status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-wtr { background: #f39c12; color: rgb(255, 255, 255); }
+        .status-rdg { background: #2ecc71; color: white; }
+        .status-fin { background: #9b59b6; color: white; }
+        .rating {
+            color: #f1c40f;
+            font-weight: bold;
+        }
+        form {
+            background: rgb(149, 149, 206);
+            padding: 20px;
+            border-radius: 5px;
+        }
+        form div {
+            margin-bottom: 15px;
+        }
+        form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        form button {
+            background: #3e6be7;
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PERSONALIZED READING LIST</h1>
+        <a href="{% url 'add_book' %}" class="btn">Add Book</a>
+    </header>
+    
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
